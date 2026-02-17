@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Online</title>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        /* Espaciado entre secciones */
+        section {
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+        
+        #inicio {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* NUEVO: Reducir altura de la sección de experiencia y contacto */
+        #experiencia {
+            min-height: auto; /* Cambia de 100vh a auto para que solo ocupe el espacio necesario */
+            padding-bottom: 50px; /* Añade espacio inferior */
+        }
+
+        #contacto {
+            min-height: 50vh; /* Reduce la altura mínima a la mitad del viewport */
+            padding-top: 50px; /* Reduce el padding superior */
+        }
+
+        /* NUEVO: Centrar los elementos de la navbar */
+        .navbar-nav {
+            margin: 0 auto; /* Centra horizontalmente los elementos del menú */
+        }
+
+        /* NUEVO: Efecto hover verde en los links de la navbar */
+        .nav-link:hover {
+            color: #198754 !important; /* Color verde de Bootstrap (success) al pasar el cursor */
+            transition: color 0.3s ease; /* Transición suave de 0.3 segundos */
+        }
+
+        /* NUEVO: Eliminar estilos de botón del cambio de modo */
+        #cambiar_modo {
+            background: none; /* Quita el fondo del botón */
+            border: none; /* Quita el borde */
+            font-size: 1.5rem; /* Aumenta el tamaño del emoji */
+            cursor: pointer; /* Mantiene el cursor de pointer */
+            padding: 0; /* Elimina el padding interno */
+            margin-left: 15px; /* Añade separación con los otros elementos */
+        }
+
+        #cambiar_modo:hover {
+            transform: scale(1.2); /* Agranda el emoji un 20% al pasar el cursor */
+            transition: transform 0.2s ease; /* Transición suave */
+        }
+
+        /* NUEVO: Estilo para el botón de mapas */
+        .btn-maps {
+            display: inline-block; /* Permite que el enlace se comporte como botón */
+            padding: 8px 20px; /* Espaciado interno */
+            background-color: #0d6efd; /* Color azul de Bootstrap */
+            color: white; /* Texto blanco */
+            text-decoration: none; /* Quita el subrayado del enlace */
+            border-radius: 5px; /* Bordes redondeados */
+            transition: all 0.3s ease; /* Transición suave para todos los cambios */
+            margin-top: 10px; /* Separación superior */
+        }
+
+        .btn-maps:hover {
+            background-color: #0b5ed7; /* Azul más oscuro al pasar el cursor */
+            color: white; /* Mantiene el texto blanco */
+            transform: translateY(-2px); /* Eleva el botón 2px */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Añade una sombra */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#inicio">Curriculum Alex</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <!-- MODIFICADO: Se ha centrado la navbar con la clase mx-auto -->
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#formacion">Formación</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experiencia">Experiencia</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">Contacto</a>
+                    </li>
+                </ul>
+                <!-- MODIFICADO: El botón ahora está fuera de la lista y sin clases de botón -->
+                <button id="cambiar_modo" class="navbar-text">🌓</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección inicio -->
+    <section id="inicio" class="text-center">
+        <div class="container">
+            <h1 class="fw-bold display-4" data-aos="fade-right">Alejandro De Prado Verdún</h1>
+            <p class="lead" data-aos="fade-left">Programador | Desarrollador de Apps | Diseñador Web</p>
+            <button class="btn btn-outline-success btn-lg mt-3" data-aos="flip-up" 
+                    data-bs-toggle="offcanvas" data-bs-target="#offcanvasContacto" 
+                    aria-controls="offcanvasContacto">
+                Contacto
+            </button>
+        </div>
+    </section>
+
+    <!-- Sección Formación -->
+    <section id="formacion">
+        <div class="container">
+            <h2 class="text-center mb-5">Mi Formación</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="mb-4 p-3 border rounded bg-success" data-aos="fade-up-right">
+                        <h4>Grado Superior de Desarrollo de Aplicaciones Multiplataforma</h4>
+                        <p class="text-muted">Xtart, Alcobendas</p>
+                        <!-- MODIFICADO: Ahora el enlace tiene la clase btn-maps para mejor diseño -->
+                        <a href="https://www.google.com/maps?sca_esv=37a1d56e91fd2a24&rlz=1C1ONGR_esES982ES982&sxsrf=ANbL-n74N-L5dihHirNYlszznw4TIAd7yA:1771328923853&biw=1366&bih=633&uact=5&gs_lp=Egxnd3Mtd2l6LXNlcnAiEHh0YXJ0IGFsY29iZW5kYXMyBRAAGIAEMgUQABiABDIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgYQABgWGB5I_h1QaliDHXADeAKQAQCYAZ4DoAHBE6oBCjAuMTAuMS4yLjG4AQPIAQD4AQGYAhKgAtYUwgIEEAAYR8ICChAjGPAFGCcYyQLCAgoQIxiABBgnGIoFwgIEECMYJ8ICCxAuGIAEGMcBGK8BwgIKEAAYgAQYQxiKBcICCxAuGIAEGNEDGMcBwgIaEC4YgAQYxwEYrwEYlwUY3AQY3gQY4ATYAQHCAggQABgWGAoYHsICCBAAGIAEGKIEwgIFEAAY7wXCAgUQIRigAZgDAIgGAZAGCLoGBggBEAEYFJIHCjQuMTAuMS4yLjGgB_VnsgcKMC4xMC4xLjIuMbgHtRTCBwgwLjIuMTIuNMgHcIAIAA&um=1&ie=UTF-8&fb=1&gl=es&sa=X&geocode=KW_tWWCGLEINMc5jpd2gTKC9&daddr=Av.+del+Dr.+Severo+Ochoa,+53,+28100+Alcobendas,+Madrid" 
+                           class="btn-maps" target="_blank">
+                           Ver en maps
+                        </a>
+                    </div>
+                    <div class="mb-4 p-3 border rounded bg-success" data-aos="fade-up-left">
+                        <h4>Especialización en Big Data & IA</h4>
+                        <p class="text-muted">Xtart, Alcobendas</p>
+                    </div>
+
+                    <div class="mb-4 p-3 border rounded bg-success" data-aos="fade-up-right">
+                        <h4>Bachillerato</h4>
+                        <p class="text-muted">IES Giner de los Ríos, Alcobendas</p>
+                         <a href="https://www.google.com/maps/dir//IES+Francisco+Giner+de+los+R%C3%ADos,+Av.+de+la+Transici%C3%B3n+Espa%C3%B1ola,+11,+28108+Alcobendas,+Madrid/@40.5437043,-3.6521948,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0xd422c514eb9c7cd:0x9a8783baf895011e!2m2!1d-3.6191637!2d40.535799?entry=ttu&g_ep=EgoyMDI2MDIxMS4wIKXMDSoASAFQAw%3D%3D" 
+                           class="btn-maps" target="_blank">
+                           Ver en maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Experiencia -->
+    <section id="experiencia">
+        <div class="container">
+            <h2 class="text-center mb-5">Mi Experiencia Laboral</h2>
+            <div class="row">
+                
+                <!-- Tarjeta 1 -->
+                <div class="col-md-6 col-lg-4 mb-4" data-aos="zoom-in">
+                    <div class="card h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="card-title mb-0">Mozo de almacén</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle mb-2 text-muted">Mediamarkt España</h6>
+                            <p class="card-text">
+                                <small class="text-muted">
+                                    <strong>📅 Fecha:</strong> Febrero 2025 - Febrero 2026
+                                </small>
+                            </p>
+                            <p class="card-text">Gestión de pedidos Online</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="col-md-6 col-lg-4 mb-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card h-100">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="card-title mb-0">Cajero</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle mb-2 text-muted">Toys´r´us</h6>
+                            <p class="card-text">
+                                <small class="text-muted">
+                                    <strong>📅 Fecha:</strong> Diciembre 2024 - Febrero 2025
+                                </small>
+                            </p>
+                            <p class="card-text">Cobro mediante el uso de TPV y gestión de inventario</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="col-md-6 col-lg-4 mb-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card h-100">
+                        <div class="card-header bg-warning text-dark">
+                            <h5 class="card-title mb-0">Socorrista</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle mb-2 text-muted">Alcobendas</h6>
+                            <p class="card-text">
+                                <small class="text-muted">
+                                    <strong>📅 Fecha:</strong> Junio 2024 - Septiembre 2024
+                                </small>
+                            </p>
+                            <p class="card-text">Mantenimiento, limpieza y vigilancia de piscinas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto" class="d-flex align-items-center">
+        <div class="container text-center">
+            <h2 class="mb-4">📞 Contacto</h2>
+            <p class="lead mb-4">¿Quieres ponerte en contacto conmigo?</p>
+            <button class="btn btn-success btn-lg" data-bs-toggle="offcanvas" 
+                    data-bs-target="#offcanvasContacto" aria-controls="offcanvasContacto">
+                Abrir formulario de contacto
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0"> &copy;2026 Alejandro De Prado - Curriculum</p>
+    </footer>
+
+    <!-- OFFCANVAS FORMULARIO DE CONTACTO -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasContacto" aria-labelledby="offcanvasContactoLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasContactoLabel">📧 Formulario de Contacto</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <form>
+                <div class="mb-3">
+                    <label for="nombreContacto" class="form-label">Nombre completo</label>
+                    <input type="text" class="form-control" id="nombreContacto" placeholder="Tu nombre" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="emailContacto" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="emailContacto" placeholder="tu@email.com" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="telefonoContacto" class="form-label">Teléfono</label>
+                    <input type="tel" class="form-control" id="telefonoContacto" placeholder="+34 123 456 789">
+                </div>
+
+                <div class="mb-3">
+                    <label for="asuntoContacto" class="form-label">Asunto</label>
+                    <input type="text" class="form-control" id="asuntoContacto" placeholder="Motivo del contacto">
+                </div>
+
+                <div class="mb-3">
+                    <label for="mensajeContacto" class="form-label">Mensaje</label>
+                    <textarea class="form-control" id="mensajeContacto" rows="4" 
+                              placeholder="Escribe tu mensaje aquí..." required></textarea>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-success">Enviar mensaje</button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="offcanvas">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init();
+        document.getElementById('cambiar_modo').addEventListener('click', () => {
+            if (document.documentElement.getAttribute('data-bs-theme') == 'dark') {
+                document.documentElement.setAttribute('data-bs-theme', 'light')
+            }
+            else {
+                document.documentElement.setAttribute('data-bs-theme', 'dark')
+            }
+        })
+    </script>
+
+</body>
+
+</html>
